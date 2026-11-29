@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<!-- Hidden page: not linked in site navigation. Shared directly via email/social. -->
-<title>AI Readiness — 60-Second Assessment | PowerTies</title>
+<title>Free AI Readiness Quiz | PowerTies</title>
+<meta name="description" content="Free 60-second quiz: find where AI can actually help your business, see your result on screen right away, and learn your next step. From Keith Tully at PowerTies Consulting Group.">
+<link rel="canonical" href="https://powerties.us/quiz-ai-readiness.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet">
@@ -156,8 +156,8 @@ const QUIZ = {
     },
     "manual-everything": {
       name:"Manual Everything",
-      diagnosis:"Everything still runs on manual effort — which means you're sitting on the biggest AI upside of anyone taking this quiz. Every workflow we automate gives you back hours, not minutes.",
-      insight:"Manual-heavy businesses see the fastest ROI from AI, because every automation replaces hours of human effort.",
+      diagnosis:"Everything still runs on manual effort — which means you have the biggest room to gain of anyone taking this quiz. Every task we take off your plate gives you back hours, not minutes.",
+      insight:"Manual-heavy businesses see the fastest payback from AI, because every task taken off your plate replaces hours of human effort.",
       cta:{ label:"Book your One Hour AI Planning session — $99", url:SESSION_URL }
     }
   }
@@ -176,6 +176,7 @@ function render(){
       <p class="kicker">${esc(QUIZ.subtitle)}</p>
       <h1>${esc(QUIZ.title)}</h1>
       <p class="lede">${esc(QUIZ.intro)}</p>
+      <div style="display:flex;gap:16px;align-items:center;margin:0 0 26px;"><img src="images/keith-tully.jpg" alt="Keith Tully, founder of PowerTies Consulting Group" style="width:72px;height:72px;border-radius:50%;object-fit:cover;flex:0 0 auto;"><p style="margin:0;">I am Keith Tully, founder of PowerTies Consulting Group. I sit with owners every week doing exactly this work, and if you book the session below, the hour is with me personally.</p></div>
       <button class="btn" onclick="next()">Start the assessment</button>
       <p class="fine">Takes about 60 seconds. Your answers stay private.</p>`;
   } else if(step < n){
@@ -197,19 +198,41 @@ function render(){
     const ta = document.getElementById("open");
     if(ta) ta.focus();
   } else if(step === n){
+    const b = QUIZ.buckets[answers.bucket] || QUIZ.buckets["ai-curious"];
+    const rep = (answers.repetitive || "").trim();
     app.innerHTML = `
-      <div class="progress"><div style="width:92%"></div></div>
-      <p class="kicker">Your result is ready</p>
-      <h1>Where should we send your personalized prescription?</h1>
-      <p class="lede">Your bucket, what it means, and your exact next step — in your inbox in the next minute.</p>
-      <label class="f" for="fname">First name</label>
-      <input type="text" id="fname" autocomplete="given-name" placeholder="Jane">
-      <label class="f" for="email">Email</label>
-      <input type="email" id="email" autocomplete="email" placeholder="jane@company.com">
-      <label class="f" for="company">Company <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
-      <input type="text" id="company" autocomplete="organization" placeholder="Company Inc.">
-      <button class="btn" id="sendbtn" onclick="submitLead()">Show my result</button>
-      <p class="fine">One email with your result. No spam, no list-selling — ever.</p>`;
+      <div class="progress"><div style="width:100%"></div></div>
+      <p class="result-bucket">Your result</p>
+      <h1>${esc(b.name)}</h1>
+      <p>${esc(b.diagnosis)}</p>
+      ${rep ? `<p>You said <strong>${esc(rep)}</strong> eats your week. That is exactly the kind of thing the session maps first.</p>` : ""}
+      <div class="insight"><strong>Worth your 60 seconds</strong>${esc(b.insight)}</div>
+      <div class="fixbox">
+        <p class="fix-kicker">Your next step, with a person</p>
+        <p>One focused hour with Keith Tully, founder of PowerTies Consulting Group, working on your business, one on one, by video or phone. We map where AI actually pays off in your business. Right after the call, you get a written report: which AI tools fit, why, what each costs, and the time and money each can save.</p>
+        <p>From the work itself: an HVAC owner in Georgia found his estimate follow-up was leaking jobs he had already earned, and fixing the follow-up came before any new tools. A cabinetry shop got its follow-up and job tracking in order, so work stopped slipping through the cracks.</p>
+        <a class="btn" href="${esc(b.cta.url)}">${esc(b.cta.label)}</a>
+        <p class="fine">Pay $99 via Square, and the booking link arrives in the confirmation email right after payment. Sessions run Monday to Friday, 10 AM to 5 PM Eastern.</p>
+      </div>
+      <div class="fixbox">
+        <p class="fix-kicker">Not looking for a session?</p>
+        <p>Browse the courses and tools on the Products page. Each one is a specific answer to a specific problem.</p>
+        <a class="btn" href="https://courses.powerties.us">See the Products page</a>
+      </div>
+      <div class="fixbox">
+        <p class="fix-kicker">Get it by email, if you want it</p>
+        <p><strong>Want the full write-up and your exact next step by email?</strong></p>
+        <p>Your result is on this screen either way. The email is optional. If you want your result and your next step in your inbox, tell us where to send it.</p>
+        <label class="f" for="fname">First name</label>
+        <input type="text" id="fname" autocomplete="given-name" placeholder="Jane">
+        <label class="f" for="email">Email</label>
+        <input type="email" id="email" autocomplete="email" placeholder="jane@company.com">
+        <label class="f" for="company">Company <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+        <input type="text" id="company" autocomplete="organization" placeholder="Company Inc.">
+        <button class="btn" id="sendbtn" onclick="submitLead()">Send my write-up</button>
+        <p class="fine" id="leadnote">One email with your result and your next step. No spam, no list-selling, ever.</p>
+      </div>`;
+    window.scrollTo(0,0);
   } else {
     const b = QUIZ.buckets[answers.bucket] || QUIZ.buckets["ai-curious"];
     app.innerHTML = `
@@ -224,7 +247,7 @@ function render(){
         <p>Browse the courses and tools on the Products page. Each one is a specific answer to a specific problem.</p>
         <a class="btn" href="https://courses.powerties.us">See the Products page</a>
       </div>
-      <p class="next-note">Your full prescription is on its way to your inbox — including the exact next step for <strong>${esc(b.name)}</strong>.</p>`;
+      <p class="next-note">Your result and your next step are on this screen. If you asked for the email write-up, it is on its way to your inbox.</p>`;
     window.scrollTo(0,0);
   }
 }
@@ -262,7 +285,9 @@ async function submitLead(){
       headers:{ "Content-Type":"application/json" },
       body: JSON.stringify(payload) });
   } catch(e){ /* never punish the visitor for a backend failure */ }
-  step++; render();
+  btn.textContent = "Write-up requested";
+  const note = document.getElementById("leadnote");
+  if(note){ note.textContent = "Sent. Your full write-up and your exact next step are on the way to your inbox."; }
 }
 
 render();
