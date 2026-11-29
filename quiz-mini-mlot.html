@@ -189,6 +189,23 @@ const QUIZ = {
   }
 };
 
+// Anonymous quiz counter (Marketing Lab, Nov 29, 2026): aggregate counts only.
+// Sends just the quiz id and an event name (start / complete / offer_click).
+// No personal data, no cookies, no identifiers. A failed call can never affect the quiz.
+const COUNT_URL = "https://n8n.powerties.us/webhook/quiz-count";
+const counted = {};
+function countEvent(ev){
+  if(counted[ev]) return; counted[ev] = true;
+  try {
+    const body = JSON.stringify({ quiz: QUIZ.id, event: ev });
+    if(navigator.sendBeacon){
+      navigator.sendBeacon(COUNT_URL, new Blob([body], { type: "text/plain" }));
+    } else {
+      fetch(COUNT_URL, { method: "POST", body: body, keepalive: true, mode: "no-cors" }).catch(function(){});
+    }
+  } catch(e){ /* counting must never break the quiz */ }
+}
+
 const app = document.getElementById("app");
 const answers = {};
 let step = -1; // -1 intro, 0..n-1 questions, n email gate, n+1 result
@@ -197,6 +214,8 @@ function esc(s){ return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"
 
 function render(){
   const n = QUIZ.questions.length;
+  if(step === 0) countEvent("start");
+  if(step >= n) countEvent("complete");
   if(step === -1){
     app.innerHTML = `
       <p class="kicker">${esc(QUIZ.subtitle)}</p>
@@ -236,7 +255,7 @@ function render(){
         <p><strong>Or skip the homework: one hour with Keith Tully, we do this together. $99.</strong></p>
         <p>One focused hour with Keith Tully, founder of PowerTies Consulting Group, working on your business, one on one, by video or phone. We map where AI actually pays off in your business. Right after the call, you get a written report: which AI tools fit, why, what each costs, and the time and money each can save.</p>
         <p>From the work itself: a painting company owner found quotes sitting un-followed-up in his sent folder, and chasing them became his cheapest new revenue. A cabinetry shop got its follow-up and job tracking in order, so work stopped slipping through the cracks.</p>
-        <a class="btn" href="${SESSION_URL}">Book the $99 session</a>
+        <a class="btn" href="${SESSION_URL}" onclick="countEvent('offer_click')">Book the $99 session</a>
         <p class="fine">Pay $99 via Square, and the booking link arrives in the confirmation email right after payment. Sessions run Monday to Friday, 10 AM to 5 PM Eastern.</p>
       </div>
       <a class="btn" href="${esc(b.cta.url)}">${esc(b.cta.label)}</a>
