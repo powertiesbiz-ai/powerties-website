@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<!-- Hidden page: not linked in site navigation. Shared directly via email/social. -->
-<title>Money on the Table — 60-Second Assessment | PowerTies</title>
+<title>Free Money Left on the Table Quiz | PowerTies</title>
+<meta name="description" content="Free 60-second quiz: find where your business is leaking money, see your result on screen right away, and learn your next step. From Keith Tully at PowerTies Consulting Group.">
+<link rel="canonical" href="https://powerties.us/quiz-mini-mlot.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet">
@@ -94,6 +94,7 @@
 const WEBHOOK = "https://n8n.powerties.us/webhook/quiz-lead-capture";
 const SECRET  = "ee6d2f3485b73c0c663d28d6cebaee20";
 const SRC = new URLSearchParams(location.search).get("src") || "";
+const SESSION_URL = "https://powertiesbiz.square.site/product/one-hour-ai-planning/V534RGJL6TQEMIEN3W5OT7CT";
 
 const QUIZ = {
   id: "mini-mlot",
@@ -110,7 +111,8 @@ const QUIZ = {
         {v:"leadership", t:"I'm the bottleneck — too many decisions need me personally"},
         {v:"retention", t:"Customers don't come back like they should"},
         {v:"collections", t:"We've earned money that's still sitting in unpaid invoices"},
-        {v:"culture", t:"The team isn't pulling together the way it should"}
+        {v:"culture", t:"The team isn't pulling together the way it should"},
+        {v:"culture", t:"We can't find good people to hire"}
       ]},
     { key:"followup", text:"When you send a quote or proposal, how much of it actually gets followed up?",
       options:[
@@ -157,7 +159,7 @@ const QUIZ = {
       fix:{ name:"Too Many Hats", url:"https://courses.powerties.us/p/too-many-hats", blurb:"Get jobs off your head and keep them off. A practical course on handing work to your team and your systems without losing quality or control." }
     },
     "leadership": {
-      name:"Leadership Misalignment",
+      name:"You're the Bottleneck",
       diagnosis:"When every decision needs you, you become the ceiling on your own business. The cost isn't just your hours — it's the speed of everything: responses slow down, opportunities wait, and the team stops thinking for itself.",
       insight:"An owner working IN the business instead of ON it is the single most expensive bottleneck we see.",
       cta:{ label:"Run the full MLOT assessment — free", url:"https://mlot.vercel.app" },
@@ -178,7 +180,7 @@ const QUIZ = {
       fix:{ name:"More Leads: Move 6, Collections With Integrity", url:"https://courses.powerties.us/p/more-leads", blurb:"Collections begins at the sale: scope and cost made plain up front, an invoicing system that tracks who has not paid, and direct follow up that holds people to their word, with integrity." }
     },
     "culture": {
-      name:"Culture & Legacy Issues",
+      name:"The Team Isn't Pulling Together",
       diagnosis:"When the team isn't pulling together, everything costs more: decisions slow down, good people leave, and the ones who stay do the minimum. Culture leaks don't show up on a P&L — they show up everywhere else.",
       insight:"You can't out-process a culture problem — but fixing the culture makes every process work better.",
       cta:{ label:"Run the full MLOT assessment — free", url:"https://mlot.vercel.app" },
@@ -200,6 +202,7 @@ function render(){
       <p class="kicker">${esc(QUIZ.subtitle)}</p>
       <h1>${esc(QUIZ.title)}</h1>
       <p class="lede">${esc(QUIZ.intro)}</p>
+      <div style="display:flex;gap:16px;align-items:center;margin:0 0 26px;"><img src="images/keith-tully.jpg" alt="Keith Tully, founder of PowerTies Consulting Group" style="width:72px;height:72px;border-radius:50%;object-fit:cover;flex:0 0 auto;"><p style="margin:0;">I am Keith Tully, founder of PowerTies Consulting Group. I sit with owners every week doing exactly this work, and if you book the session below, the hour is with me personally.</p></div>
       <button class="btn" onclick="next()">Start the assessment</button>
       <p class="fine">Takes about 60 seconds. Your answers stay private.</p>`;
   } else if(step < n){
@@ -221,19 +224,45 @@ function render(){
     const ta = document.getElementById("open");
     if(ta) ta.focus();
   } else if(step === n){
+    const b = QUIZ.buckets[scoreBuckets(answers)] || QUIZ.buckets["sales-marketing"];
     app.innerHTML = `
-      <div class="progress"><div style="width:92%"></div></div>
-      <p class="kicker">Your result is ready</p>
-      <h1>Where should we send your personalized prescription?</h1>
-      <p class="lede">Your bucket, what it means, and your exact next step — in your inbox in the next minute.</p>
-      <label class="f" for="fname">First name</label>
-      <input type="text" id="fname" autocomplete="given-name" placeholder="Jane">
-      <label class="f" for="email">Email</label>
-      <input type="email" id="email" autocomplete="email" placeholder="jane@company.com">
-      <label class="f" for="company">Company <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
-      <input type="text" id="company" autocomplete="organization" placeholder="Company Inc.">
-      <button class="btn" id="sendbtn" onclick="submitLead()">Show my result</button>
-      <p class="fine">One email with your result. No spam, no list-selling — ever.</p>`;
+      <div class="progress"><div style="width:100%"></div></div>
+      <p class="result-bucket">Your strongest signal</p>
+      <h1>${esc(b.name)}</h1>
+      <p>${esc(b.diagnosis)}</p>
+      <div class="insight"><strong>Worth your 60 seconds</strong>${esc(b.insight)}</div>
+      <div class="fixbox">
+        <p class="fix-kicker">Work it through with a person</p>
+        <p><strong>Or skip the homework: one hour with Keith Tully, we do this together. $99.</strong></p>
+        <p>One focused hour with Keith Tully, founder of PowerTies Consulting Group, working on your business, one on one, by video or phone. We map where AI actually pays off in your business. Right after the call, you get a written report: which AI tools fit, why, what each costs, and the time and money each can save.</p>
+        <p>From the work itself: a painting company owner found quotes sitting un-followed-up in his sent folder, and chasing them became his cheapest new revenue. A cabinetry shop got its follow-up and job tracking in order, so work stopped slipping through the cracks.</p>
+        <a class="btn" href="${SESSION_URL}">Book the $99 session</a>
+        <p class="fine">Pay $99 via Square, and the booking link arrives in the confirmation email right after payment. Sessions run Monday to Friday, 10 AM to 5 PM Eastern.</p>
+      </div>
+      <a class="btn" href="${esc(b.cta.url)}">${esc(b.cta.label)}</a>
+      <p class="next-note">This was the 60-second version. The full MLOT diagnostic measures all six areas where businesses leak revenue, and puts a real dollar figure on each one.</p>
+      <div class="fixbox">
+        <p class="fix-kicker">Not looking for an assessment?</p>
+        <p>Here is the specific fix for the problem you just named:</p>
+        <a class="btn" href="${esc(b.fix.url)}">${esc(b.fix.name)}</a>
+        <p style="margin-top:14px">${esc(b.fix.blurb)}</p>
+        <p class="fine" style="margin-top:10px">Or browse the whole shelf on the <a class="plain" href="https://courses.powerties.us">Products page</a>.</p>
+      </div>
+      <div class="fixbox">
+        <p class="fix-kicker">Get it by email, if you want it</p>
+        <p><strong>Want the full write-up and your exact next step by email?</strong></p>
+        <p>Your result is on this screen either way. The email is optional. If you want your result and your next step in your inbox, tell us where to send it.</p>
+        <label class="f" for="fname">First name</label>
+        <input type="text" id="fname" autocomplete="given-name" placeholder="Jane">
+        <label class="f" for="email">Email</label>
+        <input type="email" id="email" autocomplete="email" placeholder="jane@company.com">
+        <label class="f" for="company">Company <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+        <input type="text" id="company" autocomplete="organization" placeholder="Company Inc.">
+        <button class="btn" id="sendbtn" onclick="submitLead()">Send my write-up</button>
+        <p class="fine" id="leadnote">One email with your result and your next step. No spam, no list-selling, ever.</p>
+      </div>
+      <p class="fine">A directional snapshot from five questions: your strongest signal, not a revenue estimate.</p>`;
+    window.scrollTo(0,0);
   } else {
     const b = QUIZ.buckets[scoreBuckets(answers)] || QUIZ.buckets["sales-marketing"];
     app.innerHTML = `
@@ -252,7 +281,7 @@ function render(){
         <p class="fine" style="margin-top:10px">Or browse the whole shelf on the <a class="plain" href="https://courses.powerties.us">Products page</a>.</p>
       </div>
       <p class="fine">A directional snapshot from five questions — your strongest signal, not a revenue estimate.</p>
-      <p class="next-note">Your full prescription is on its way to your inbox — including the exact next step for <strong>${esc(b.name)}</strong>.</p>`;
+      <p class="next-note">Your result and your next step are on this screen. If you asked for the email write-up, it is on its way to your inbox.</p>`;
     window.scrollTo(0,0);
   }
 }
@@ -307,7 +336,9 @@ async function submitLead(){
       headers:{ "Content-Type":"application/json" },
       body: JSON.stringify(payload) });
   } catch(e){ /* never punish the visitor for a backend failure */ }
-  step++; render();
+  btn.textContent = "Write-up requested";
+  const note = document.getElementById("leadnote");
+  if(note){ note.textContent = "Sent. Your full write-up and your exact next step are on the way to your inbox."; }
 }
 
 render();
