@@ -163,6 +163,23 @@ const QUIZ = {
   }
 };
 
+// Anonymous quiz counter (Marketing Lab, Nov 29, 2026): aggregate counts only.
+// Sends just the quiz id and an event name (start / complete / offer_click).
+// No personal data, no cookies, no identifiers. A failed call can never affect the quiz.
+const COUNT_URL = "https://n8n.powerties.us/webhook/quiz-count";
+const counted = {};
+function countEvent(ev){
+  if(counted[ev]) return; counted[ev] = true;
+  try {
+    const body = JSON.stringify({ quiz: QUIZ.id, event: ev });
+    if(navigator.sendBeacon){
+      navigator.sendBeacon(COUNT_URL, new Blob([body], { type: "text/plain" }));
+    } else {
+      fetch(COUNT_URL, { method: "POST", body: body, keepalive: true, mode: "no-cors" }).catch(function(){});
+    }
+  } catch(e){ /* counting must never break the quiz */ }
+}
+
 const app = document.getElementById("app");
 const answers = {};
 let step = -1;
@@ -171,6 +188,8 @@ function esc(s){ return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"
 
 function render(){
   const n = QUIZ.questions.length;
+  if(step === 0) countEvent("start");
+  if(step >= n) countEvent("complete");
   if(step === -1){
     app.innerHTML = `
       <p class="kicker">${esc(QUIZ.subtitle)}</p>
@@ -211,7 +230,7 @@ function render(){
         <p class="fix-kicker">Your next step, with a person</p>
         <p>One focused hour with Keith Tully, founder of PowerTies Consulting Group, working on your business, one on one, by video or phone. We map where AI actually pays off in your business. Right after the call, you get a written report: which AI tools fit, why, what each costs, and the time and money each can save.</p>
         <p>From the work itself: an HVAC owner in Georgia found his estimate follow-up was leaking jobs he had already earned, and fixing the follow-up came before any new tools. A cabinetry shop got its follow-up and job tracking in order, so work stopped slipping through the cracks.</p>
-        <a class="btn" href="${esc(b.cta.url)}">${esc(b.cta.label)}</a>
+        <a class="btn" href="${esc(b.cta.url)}" onclick="countEvent('offer_click')">${esc(b.cta.label)}</a>
         <p class="fine">Pay $99 via Square, and the booking link arrives in the confirmation email right after payment. Sessions run Monday to Friday, 10 AM to 5 PM Eastern.</p>
       </div>
       <div class="fixbox">
@@ -241,7 +260,7 @@ function render(){
       <h1>${esc(b.name)}</h1>
       <p>${esc(b.diagnosis)}</p>
       <div class="insight"><strong>Worth your 60 seconds</strong>${esc(b.insight)}</div>
-      <a class="btn" href="${esc(b.cta.url)}">${esc(b.cta.label)}</a>
+      <a class="btn" href="${esc(b.cta.url)}" onclick="countEvent('offer_click')">${esc(b.cta.label)}</a>
       <div class="fixbox">
         <p class="fix-kicker">Not looking for a session?</p>
         <p>Browse the courses and tools on the Products page. Each one is a specific answer to a specific problem.</p>
