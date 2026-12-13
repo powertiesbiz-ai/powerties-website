@@ -163,6 +163,62 @@ const QUIZ = {
   }
 };
 
+// Report summary + remaining doors (Dec 13, 2026): the on-screen short version of the
+// emailed result report from the approved offer map. The bucket copy above is untouched.
+const BLOCKER_COPY = {
+  "b-start": "Not knowing where to start is the normal starting point, not a disqualification. You do not start with tools. You start with one workflow, the one you named above, and you build out from a win. Everything else can wait until that one is paying for itself.",
+  "b-time": "That is exactly why the first move below is small. Nobody finds ten spare hours to 'do AI.' The plan that works is built in the cracks: one task, set up once, saving time every week after. If a step does not hand you hours back, it is the wrong step.",
+  "b-trust": "Good instinct. AI output should never go out the door unchecked, and any plan that asks you to trust it blind is a bad plan. The working pattern is narrow jobs with a human check: AI drafts, you approve, nothing sends itself. Trust is earned per task, not granted to the technology.",
+  "b-cost": "A fair worry, because the wrong tool costs twice: the subscription and the hours spent learning it. The order that protects you is free and built-in tools first, paid tools only when a free one has proven the workflow is worth paying for, and every cost named before you spend anything."
+};
+const TASK_LABEL = {
+  "t-followup": "Follow-ups and scheduling",
+  "t-marketing": "Marketing and content",
+  "t-admin": "Admin and paperwork",
+  "t-support": "Customer responses and support"
+};
+const TEAM_LABEL = { "solo": "Just you", "small": "2 to 10 people", "mid": "11 to 30 people", "large": "31 or more people" };
+const FIRST_MOVE = {
+  "t-followup": "Your first move: pick the follow-up you send most, quotes, invoices, or appointment reminders, and make it a draft-and-approve system. AI writes the draft from your own past messages, you glance and send. Most owners find this one move returns a month of lost quotes in the first few weeks.",
+  "t-marketing": "Your first move: build one repeatable content workflow from material you already have, your answers to customer questions, your job photos, your reviews. AI turns that raw material into posts and emails in your voice; you approve before anything goes out. One workflow, run weekly, beats ten tools tried once.",
+  "t-admin": "Your first move: hand AI the paperwork pattern you repeat most, the same form, the same summary, the same data moved from one place to another. Set it up once with a check step where you verify the output, then let it run. Admin is where the hours hide, and it is the safest place to start because the check is easy.",
+  "t-support": "Your first move: build a response library. Take the ten questions customers ask most, write the answers the way you want them said once, and let AI draft replies from them. You approve every reply before it sends. Customers get faster answers, and every answer sounds like you on your best day."
+};
+const DOOR3_FRAME = {
+  "ai-curious": "You have not started yet, so here is the low-pressure first step: the Free the Owner workshop, recorded, free, watch it on your own time. It ends at the same doors as everything on this page.",
+  "dabbling": "You already use AI personally. The Free the Owner workshop shows what a business that runs on systems looks like, which is the gap your result names. Recorded and free.",
+  "tool-sprawl": "The Free the Owner workshop takes a systems-first view, the antidote to a pile of tools with no plan. Recorded and free, watch it on your own time.",
+  "manual-everything": "The Free the Owner workshop is about getting the business off the owner's hands, which is your whole result. Recorded and free."
+};
+function reportSummaryAI(includeRep){
+  const parts = [];
+  let told = "";
+  if(includeRep && (answers.repetitive || "").trim()){
+    told += `<p>The thing eating your week, in your words: <strong>${esc(answers.repetitive.trim())}</strong></p>`;
+  }
+  if(TASK_LABEL[answers.task]) told += `<p>The task you would hand AI first: ${esc(TASK_LABEL[answers.task])}.</p>`;
+  if(TEAM_LABEL[answers.team]) told += `<p>Your team: ${esc(TEAM_LABEL[answers.team])}.</p>`;
+  if(told) parts.push(`<p><strong>What you told us</strong></p>` + told);
+  if(BLOCKER_COPY[answers.blocker]) parts.push(`<p><strong>What it means:</strong> ${esc(BLOCKER_COPY[answers.blocker])}</p>`);
+  if(FIRST_MOVE[answers.task]) parts.push(`<p>${esc(FIRST_MOVE[answers.task])}</p>`);
+  if(!parts.length) return "";
+  return `<div class="fixbox"><p class="fix-kicker">Your report, in short</p>${parts.join("")}</div>`;
+}
+function doorBoxesAI(){
+  const bkey = answers.bucket || "ai-curious";
+  return `
+      <div class="fixbox">
+        <p class="fix-kicker">See the money first</p>
+        <p>The full MLOT diagnostic measures all six areas where businesses leak revenue, and puts a real dollar figure on each one. It is free.</p>
+        <a class="btn" href="https://mlot.vercel.app">Run the full MLOT, free</a>
+      </div>
+      <div class="fixbox">
+        <p class="fix-kicker">Watch it on your own time</p>
+        <p>${esc(DOOR3_FRAME[bkey] || DOOR3_FRAME["ai-curious"])}</p>
+        <a class="btn" href="https://powerties.us/workshop">Watch the Free the Owner workshop</a>
+      </div>`;
+}
+
 // Anonymous quiz counter (Marketing Lab, Nov 29, 2026): aggregate counts only.
 // Sends just the quiz id and an event name (start / complete / offer_click).
 // No personal data, no cookies, no identifiers. A failed call can never affect the quiz.
@@ -233,6 +289,8 @@ function render(){
         <a class="btn" href="${esc(b.cta.url)}" onclick="countEvent('offer_click')">${esc(b.cta.label)}</a>
         <p class="fine">Pay $99 via Square, and the booking link arrives in the confirmation email right after payment. Sessions run Monday to Friday, 10 AM to 5 PM Eastern.</p>
       </div>
+      ${reportSummaryAI(false)}
+      ${doorBoxesAI()}
       <div class="fixbox">
         <p class="fix-kicker">Not looking for a session?</p>
         <p>Browse the courses and tools on the Products page. Each one is a specific answer to a specific problem.</p>
@@ -261,6 +319,8 @@ function render(){
       <p>${esc(b.diagnosis)}</p>
       <div class="insight"><strong>Worth your 60 seconds</strong>${esc(b.insight)}</div>
       <a class="btn" href="${esc(b.cta.url)}" onclick="countEvent('offer_click')">${esc(b.cta.label)}</a>
+      ${reportSummaryAI(true)}
+      ${doorBoxesAI()}
       <div class="fixbox">
         <p class="fix-kicker">Not looking for a session?</p>
         <p>Browse the courses and tools on the Products page. Each one is a specific answer to a specific problem.</p>

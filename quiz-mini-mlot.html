@@ -260,6 +260,7 @@ function render(){
       </div>
       <a class="btn" href="${esc(b.cta.url)}">${esc(b.cta.label)}</a>
       <p class="next-note">This was the 60-second version. The full MLOT diagnostic measures all six areas where businesses leak revenue, and puts a real dollar figure on each one.</p>
+      ${reportSummaryMLOT()}
       <div class="fixbox">
         <p class="fix-kicker">Not looking for an assessment?</p>
         <p>Here is the specific fix for the problem you just named:</p>
@@ -292,6 +293,7 @@ function render(){
       <div class="insight"><strong>Worth your 60 seconds</strong>${esc(b.insight)}</div>
       <a class="btn" href="${esc(b.cta.url)}">${esc(b.cta.label)}</a>
       <p class="next-note">This was the 60-second version. The full MLOT diagnostic measures all six areas where businesses leak revenue — and puts a real dollar figure on each one.</p>
+      ${reportSummaryMLOT()}
       <div class="fixbox">
         <p class="fix-kicker">Not looking for an assessment?</p>
         <p>Here is the specific fix for the problem you just named:</p>
@@ -325,6 +327,64 @@ function scoreBuckets(a){
   for(const k of BUCKET_ORDER){ if(s[k] > s[best]) best = k; }
   return best;
 }
+// Report summary (Dec 13, 2026): the on-screen short version of the emailed result
+// report. scoreAll uses the same directional weights as scoreBuckets, so the six-area
+// picture below always matches the result. Bucket copy above is untouched.
+const AREA_ORDER = ["sales-marketing","process","leadership","retention","collections","culture"];
+function scoreAll(a){
+  const s = {"sales-marketing":0,"process":0,"leadership":0,"retention":0,"collections":0,"culture":0};
+  if(a.bucket && s.hasOwnProperty(a.bucket)) s[a.bucket] += 2;
+  s["sales-marketing"] += ({f_most:0,f_half:1,f_rare:2,f_none:1}[a.followup] || 0);
+  s["process"]        += ({m_10:2,m_5:1,m_few:0,m_none:0}[a.manual] || 0);
+  s["leadership"]     += ({b_all:2,b_most:1,b_some:0,b_few:0}[a.bottleneck] || 0);
+  if(a.team === "solo") s["leadership"] += 1;
+  if(a.team === "mid" || a.team === "large") s["culture"] += 1;
+  return s;
+}
+const FOLLOWUP_LINE = {
+  "f_most": "You chase most of what you quote.",
+  "f_half": "About half of what you quote gets followed up.",
+  "f_rare": "Quotes rarely get followed up; if they want it, they call back.",
+  "f_none": "You don't send formal quotes."
+};
+const MANUAL_LINE = {
+  "m_10": "Manual, repetitive work costs you 10 or more hours a week.",
+  "m_5": "Manual, repetitive work costs you 5 to 10 hours a week.",
+  "m_few": "Manual, repetitive work costs you a few hours a week.",
+  "m_none": "Manual, repetitive work: hardly any. You are well systemized."
+};
+const BOTTLENECK_LINE = {
+  "b_all": "Nearly every day-to-day decision goes through you.",
+  "b_most": "Most of the big decisions go through you.",
+  "b_some": "Some decisions go through you; the team handles the rest.",
+  "b_few": "Very few decisions go through you; the team runs itself."
+};
+const FIRST_MOVE_MLOT = {
+  "sales-marketing": "Your first move costs nothing: list every quote you sent in the last 90 days that never got a follow-up, and follow up on all of them this week. That list is the cheapest revenue you will ever find, and it is already sitting in your sent folder.",
+  "process": "Your first move: pick the one manual task your team complains about most and write down its steps, exactly as done today. You cannot fix a process that lives in someone's head. The written steps are the fix's starting line, and most owners find a step that can simply stop.",
+  "leadership": "Your first move: for one week, write down every decision that lands on you. At the end of the week, sort the list into decisions only you can make and decisions you make out of habit. The second pile is your freedom, itemized.",
+  "retention": "Your first move: name your ten best customers and the date you last contacted each one for any reason other than an invoice. Anyone past 90 days gets a call this week. Keeping a customer costs a phone call; replacing one costs marketing.",
+  "collections": "Your first move: pull your unpaid invoice list and sort it by age. Every invoice past 30 days gets a direct, friendly contact this week, oldest first. Money already earned is the cheapest money to collect, and most of it is waiting on a conversation, not a dispute.",
+  "culture": "Your first move: write your standard down. One page: what good work looks like here, what is not acceptable here, in plain words. A standard that lives only in the owner's head cannot be followed, coached to, or hired for. The page is the beginning of the team pulling together."
+};
+function reportSummaryMLOT(){
+  const s = scoreAll(answers);
+  const order = AREA_ORDER.slice().sort((x, y) => (s[y] - s[x]) || (AREA_ORDER.indexOf(x) - AREA_ORDER.indexOf(y)));
+  const bars = order.map(k => {
+    const blocks = s[k] > 0 ? "\u2588".repeat(s[k]) : "\u00b7";
+    return `<p style="margin:0 0 4px">${esc(QUIZ.buckets[k].name)}: <span style="color:var(--red)">${blocks}</span> ${s[k]}</p>`;
+  }).join("");
+  const bk = scoreBuckets(answers);
+  return `<div class="fixbox">
+        <p class="fix-kicker">Your report, in short</p>
+        ${FOLLOWUP_LINE[answers.followup] ? `<p>${esc(FOLLOWUP_LINE[answers.followup])}</p>` : ""}
+        ${MANUAL_LINE[answers.manual] ? `<p>${esc(MANUAL_LINE[answers.manual])}</p>` : ""}
+        ${BOTTLENECK_LINE[answers.bottleneck] ? `<p>${esc(BOTTLENECK_LINE[answers.bottleneck])}</p>` : ""}
+        <p><strong>Your six areas, strongest signal first:</strong></p>
+        ${bars}
+        <p>${esc(FIRST_MOVE_MLOT[bk] || "")}</p>
+      </div>`;
+}
 function saveOpen(i){
   const ta = document.getElementById("open");
   answers[QUIZ.questions[i].key] = ta.value.trim();
@@ -347,7 +407,8 @@ async function submitLead(){
     answers: {
       followup: answers.followup || "",
       manual: answers.manual || "",
-      bottleneck: answers.bottleneck || ""
+      bottleneck: answers.bottleneck || "",
+      q1: answers.bucket || ""
     }
   };
   try {
