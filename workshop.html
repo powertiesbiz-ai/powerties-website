@@ -106,7 +106,7 @@
       <label class="f" for="email">Email</label>
       <input type="email" id="email" autocomplete="email">
 
-      <button class="btn" id="submit" disabled>Send me the workshop</button>
+      <button class="btn" id="submit" disabled>Send me the Free the Owner workshop</button>
       <p class="fine">The workshop link lands in your inbox within a few minutes. No cost. We do not sell your information.</p>
       <p class="fine" id="err" style="display:none;color:var(--red)">Something went wrong sending that. Email us at powertiesbiz@gmail.com and we will send the workshop by hand.</p>
     </div>
@@ -152,7 +152,7 @@ submitBtn.addEventListener('click', async () => {
   } catch (e) {
     document.getElementById('err').style.display = 'block';
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Send me the workshop';
+    submitBtn.textContent = 'Send me the Free the Owner workshop';
   }
 });
 </script>

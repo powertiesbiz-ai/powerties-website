@@ -140,25 +140,25 @@ const QUIZ = {
       name:"AI Curious",
       diagnosis:"You haven't really started with AI yet — and honestly, most small business owners are exactly where you are. You're not behind; you're at the starting line with everyone else.",
       insight:"The starting point isn't tools, it's one workflow. Pick the right first workflow and AI pays for itself in weeks.",
-      cta:{ label:"Book your One Hour AI Planning session — $99", url:SESSION_URL }
+      cta:{ label:"Book the $99 one-hour working session", url:SESSION_URL }
     },
     "dabbling": {
       name:"Dabbling",
       diagnosis:"You already trust AI with your own work — your business just hasn't caught up. That gap between personal use and operational use? That's where the money is.",
       insight:"The prompts and habits you've already built are the foundation. What's missing is turning them into systems the business runs on — not just you.",
-      cta:{ label:"Book your One Hour AI Planning session — $99", url:SESSION_URL }
+      cta:{ label:"Book the $99 one-hour working session", url:SESSION_URL }
     },
     "tool-sprawl": {
       name:"Tool Sprawl",
       diagnosis:"You don't have an AI problem — you have an AI pile. Tools without a plan create more work, not less.",
       insight:"The fix is subtraction and sequencing, not addition. Audit what you've got, keep what works, kill what doesn't.",
-      cta:{ label:"Book your One Hour AI Planning session — $99", url:SESSION_URL }
+      cta:{ label:"Book the $99 one-hour working session", url:SESSION_URL }
     },
     "manual-everything": {
       name:"Manual Everything",
       diagnosis:"Everything still runs on manual effort — which means you have the biggest room to gain of anyone taking this quiz. Every task we take off your plate gives you back hours, not minutes.",
       insight:"Manual-heavy businesses see the fastest payback from AI, because every task taken off your plate replaces hours of human effort.",
-      cta:{ label:"Book your One Hour AI Planning session — $99", url:SESSION_URL }
+      cta:{ label:"Book the $99 one-hour working session", url:SESSION_URL }
     }
   }
 };
@@ -252,7 +252,7 @@ function render(){
       <h1>${esc(QUIZ.title)}</h1>
       <p class="lede">${esc(QUIZ.intro)}</p>
       <div style="display:flex;gap:16px;align-items:center;margin:0 0 26px;"><img src="images/keith-tully.jpg" alt="Keith Tully, founder of PowerTies Consulting Group" style="width:72px;height:72px;border-radius:50%;object-fit:cover;flex:0 0 auto;"><p style="margin:0;">I am Keith Tully, founder of PowerTies Consulting Group. I sit with owners every week doing exactly this work, and if you book the session below, the hour is with me personally.</p></div>
-      <button class="btn" onclick="next()">Start the assessment</button>
+      <button class="btn" onclick="next()">Start the AI Readiness assessment</button>
       <p class="fine">Takes about 60 seconds. Your answers stay private.</p>`;
   } else if(step < n){
     const q = QUIZ.questions[step];
@@ -294,7 +294,7 @@ function render(){
       <div class="fixbox">
         <p class="fix-kicker">Not looking for a session?</p>
         <p>Browse the courses and tools on the Products page. Each one is a specific answer to a specific problem.</p>
-        <a class="btn" href="https://courses.powerties.us">See the Products page</a>
+        <a class="btn" href="https://courses.powerties.us">Browse PowerTies courses &amp; tools</a>
       </div>
       <div class="fixbox">
         <p class="fix-kicker">Get it by email, if you want it</p>
@@ -306,7 +306,7 @@ function render(){
         <input type="email" id="email" autocomplete="email" placeholder="jane@company.com">
         <label class="f" for="company">Company <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
         <input type="text" id="company" autocomplete="organization" placeholder="Company Inc.">
-        <button class="btn" id="sendbtn" onclick="submitLead()">Send my write-up</button>
+        <button class="btn" id="sendbtn" onclick="submitLead()">Send my AI Readiness write-up</button>
         <p class="fine" id="leadnote">One email with your result and your next step. No spam, no list-selling, ever.</p>
       </div>`;
     window.scrollTo(0,0);
@@ -324,7 +324,7 @@ function render(){
       <div class="fixbox">
         <p class="fix-kicker">Not looking for a session?</p>
         <p>Browse the courses and tools on the Products page. Each one is a specific answer to a specific problem.</p>
-        <a class="btn" href="https://courses.powerties.us">See the Products page</a>
+        <a class="btn" href="https://courses.powerties.us">Browse PowerTies courses &amp; tools</a>
       </div>
       <p class="next-note">Your result and your next step are on this screen. If you asked for the email write-up, it is on its way to your inbox.</p>`;
     window.scrollTo(0,0);

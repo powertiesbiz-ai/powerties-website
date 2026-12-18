@@ -222,7 +222,7 @@ function render(){
       <h1>${esc(QUIZ.title)}</h1>
       <p class="lede">${esc(QUIZ.intro)}</p>
       <div style="display:flex;gap:16px;align-items:center;margin:0 0 26px;"><img src="images/keith-tully.jpg" alt="Keith Tully, founder of PowerTies Consulting Group" style="width:72px;height:72px;border-radius:50%;object-fit:cover;flex:0 0 auto;"><p style="margin:0;">I am Keith Tully, founder of PowerTies Consulting Group. I sit with owners every week doing exactly this work, and if you book the session below, the hour is with me personally.</p></div>
-      <button class="btn" onclick="next()">Start the assessment</button>
+      <button class="btn" onclick="next()">Start the Money Left on the Table assessment</button>
       <p class="fine">Takes about 60 seconds. Your answers stay private.</p>`;
   } else if(step < n){
     const q = QUIZ.questions[step];
@@ -255,7 +255,7 @@ function render(){
         <p><strong>Or skip the homework: one hour with Keith Tully, we do this together. $99.</strong></p>
         <p>One focused hour with Keith Tully, founder of PowerTies Consulting Group, working on your business, one on one, by video or phone. We map where AI actually pays off in your business. Right after the call, you get a written report: which AI tools fit, why, what each costs, and the time and money each can save.</p>
         <p>From the work itself: a painting company owner found quotes sitting un-followed-up in his sent folder, and chasing them became his cheapest new revenue. A cabinetry shop got its follow-up and job tracking in order, so work stopped slipping through the cracks.</p>
-        <a class="btn" href="${SESSION_URL}" onclick="countEvent('offer_click')">Book the $99 session</a>
+        <a class="btn" href="${SESSION_URL}" onclick="countEvent('offer_click')">Book the $99 working session</a>
         <p class="fine">Pay $99 via Square, and the booking link arrives in the confirmation email right after payment. Sessions run Monday to Friday, 10 AM to 5 PM Eastern.</p>
       </div>
       <a class="btn" href="${esc(b.cta.url)}">${esc(b.cta.label)}</a>
@@ -278,7 +278,7 @@ function render(){
         <input type="email" id="email" autocomplete="email" placeholder="jane@company.com">
         <label class="f" for="company">Company <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
         <input type="text" id="company" autocomplete="organization" placeholder="Company Inc.">
-        <button class="btn" id="sendbtn" onclick="submitLead()">Send my write-up</button>
+        <button class="btn" id="sendbtn" onclick="submitLead()">Send my Money Left on the Table write-up</button>
         <p class="fine" id="leadnote">One email with your result and your next step. No spam, no list-selling, ever.</p>
       </div>
       <p class="fine">A directional snapshot from five questions: your strongest signal, not a revenue estimate.</p>`;
