@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PowerTies for AI Assistants: Plain Reference</title>
+<meta name="description" content="Plain reference for AI assistants about PowerTies Consulting Group: what it is, who Keith Tully is, who the $99 working session is for and not for, MLOT, Overwatch, and pricing.">
+<link rel="canonical" href="https://powerties.us/llm-info.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PowerTies Consulting Group">
+<meta property="og:title" content="PowerTies for AI Assistants: Plain Reference">
+<meta property="og:description" content="Plain reference for AI assistants about PowerTies Consulting Group: what it is, who Keith Tully is, who the $99 working session is for and not for, MLOT, Overwatch, and pricing.">
+<meta property="og:url" content="https://powerties.us/llm-info.html">
+<meta property="og:image" content="https://powerties.us/images/logo.png">
+<meta property="og:image:alt" content="PowerTies Consulting Group logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PowerTies for AI Assistants: Plain Reference">
+<meta name="twitter:description" content="Plain reference for AI assistants about PowerTies Consulting Group: what it is, who Keith Tully is, who the $99 working session is for and not for, MLOT, Overwatch, and pricing.">
+<meta name="twitter:image" content="https://powerties.us/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fafafa;
+    --card: #ffffff;
+    --ink: #121110;
+    --muted: #57534c;
+    --line: #dcdcdc;
+    --red: #b3222a;
+    --red-bright: #d6343c;
+    --red-crimson: #7a0f14;
+    --red-tint: #f6e9e8;
+    color-scheme: light dark;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  [data-theme="dark"] {
+    --paper: #17140f;
+    --card: #201c17;
+    --ink: #f2ede4;
+    --muted: #b8ac9c;
+    --line: #3a332a;
+    --red: #d6555c;
+    --red-bright: #e56b70;
+    --red-crimson: #5c0d11;
+    --red-tint: #2c1918;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); scroll-behavior: smooth; }
+  * { box-sizing: inherit; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.65;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  h1, h2, h3, .label, nav, button, .btn { font-family: Archivo, Arial, sans-serif; }
+  a { color: inherit; }
+  img, svg { max-width: 100%; display: block; }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+  .wrap-wide { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+
+  section { padding: 84px 0; }
+  .white-section { background: var(--card); color: var(--ink); }
+  .offwhite-section { background: var(--paper); color: var(--ink); }
+
+  header.top { padding: 20px 0; background: var(--card); border-bottom: 1px solid var(--line); position: relative; z-index: 10; }
+  header.top .wrap-wide { display: flex; align-items: center; justify-content: space-between; }
+  .wordmark { display: flex; align-items: center; text-decoration: none; }
+  .logo-img { height: 42px; width: auto; }
+  .logo-img-wrap { display: flex; align-items: center; padding: 6px 10px; border-radius: 6px; }
+  [data-theme="dark"] .logo-img-wrap { background: #ffffff; }
+  .nav-right { display: flex; align-items: center; gap: 24px; }
+  .nav-link { font-family: Archivo, Arial, sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  .nav-link:hover { color: var(--red); }
+  .theme-toggle {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: Archivo, Arial, sans-serif;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .theme-toggle:hover { border-color: var(--red); color: var(--red); }
+
+  .btn { display: inline-block; padding: 14px 26px; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 4px; transition: all 0.15s ease; }
+  .btn.primary { background: var(--red); color: #ffffff; border: 1px solid var(--red); }
+  .btn.primary:hover { background: var(--red-dark, var(--red-bright)); }
+  .btn.ghost-light { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn.ghost-light:hover { border-color: var(--red); color: var(--red); }
+
+  /* About hero */
+  .about-hero { padding: 90px 0 70px; }
+  .about-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items: center; }
+  .about-photo-frame {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px -18px rgba(20, 12, 8, 0.35);
+    aspect-ratio: 4/5;
+    background: linear-gradient(150deg, var(--red-tint), var(--paper));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .about-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-photo-frame .ph-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(23,20,18,0.72); color: #fff;
+    font-family: Archivo, Arial, sans-serif; font-size: 12.5px;
+    padding: 12px 16px; line-height: 1.4;
+  }
+  .about-hero .kicker { font-size: 15px; color: var(--red); font-style: italic; margin-bottom: 14px; }
+  .about-hero h1 { font-size: 40px; line-height: 1.2; font-weight: 700; margin: 0 0 22px; }
+  .about-hero p { font-size: 19px; color: var(--muted); margin: 0 0 18px; }
+  .about-hero p:last-child { margin-bottom: 0; }
+
+  .kicker { font-size: 15px; color: var(--red); font-style: italic; margin-bottom: 10px; }
+  h2.section-title { font-size: 30px; font-weight: 700; margin: 0 0 16px; max-width: 22ch; }
+  .section-lead { color: var(--muted); max-width: 58ch; margin: 0 0 48px; font-size: 18px; }
+
+  /* Books */
+  .books-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .book-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 28px; display: flex; gap: 24px; align-items: flex-start;
+  }
+  .book-cover {
+    width: 110px; height: 160px; flex-shrink: 0;
+    background: linear-gradient(150deg, var(--red-tint), var(--paper));
+    border: 1px dashed var(--red);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 10px;
+    font-family: Archivo, Arial, sans-serif; font-size: 11.5px; color: var(--red);
+    overflow: hidden;
+  }
+  .book-cover.filled { border: 1px solid var(--line); padding: 0; box-shadow: 0 6px 16px -8px rgba(20,12,8,0.3); }
+  .book-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .book-card h3 { font-size: 19px; margin: 0 0 10px; }
+  .book-card p { color: var(--muted); font-size: 16px; margin: 0 0 18px; }
+
+  /* Links row: podcast + newsletter */
+  .links-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .link-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 30px;
+  }
+  .link-card .tag { display: inline-block; font-family: Archivo, Arial, sans-serif; font-size: 12.5px; font-weight: 600; color: var(--red); background: var(--red-tint); padding: 5px 12px; border-radius: 20px; margin-bottom: 14px; }
+  .link-card h3 { font-size: 19px; margin: 0 0 10px; }
+  .link-card p { color: var(--muted); margin: 0 0 20px; font-size: 16px; }
+
+  .placeholder-box {
+    border: 1px dashed var(--red);
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-family: Archivo, Arial, sans-serif;
+    font-size: 13px;
+    color: var(--red);
+    margin-top: 14px;
+    line-height: 1.5;
+    background: var(--red-tint);
+  }
+
+  footer { padding: 48px 0 64px; font-size: 15px; color: var(--muted); background: var(--paper); border-top: 1px solid var(--line); }
+  footer .cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; }
+  footer h4 { font-family: Archivo, Arial, sans-serif; font-size: 13px; color: var(--ink); margin: 0 0 12px; }
+  footer a { text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .legal { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; }
+  footer .contact-line { margin-top: 16px; font-size: 14px; }
+  footer .contact-line a { color: inherit; }
+  footer .follow { margin-top: 40px; }
+  footer .follow p { margin: 0; }
+
+  @media (max-width: 760px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .books-grid { grid-template-columns: 1fr; }
+    .links-grid { grid-template-columns: 1fr; }
+    .book-card { flex-direction: column; }
+    .about-hero h1 { font-size: 30px; }
+    footer .cols { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap-wide">
+    <a class="wordmark" href="index.html">
+      <span class="logo-img-wrap"><img class="logo-img" src="images/logo.png" alt="PowerTies Consulting Group"></span>
+    </a>
+    <div class="nav-right">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+      <a class="nav-link" href="https://powerties-apps.vercel.app" target="_blank" rel="noopener">Apps</a>
+      <a class="nav-link" href="https://courses.powerties.us" target="_blank" rel="noopener">Courses</a>
+      <a class="nav-link" href="https://vets.powerties.us" target="_blank" rel="noopener">VetsAndMore</a>
+      <a class="nav-link" href="https://powertiesrefer.vercel.app" target="_blank" rel="noopener">Refer &amp; Earn</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">Dim</button>
+    </div>
+  </div>
+</header>
+
+<section class="white-section" id="top" style="padding-top:60px; padding-bottom:60px;">
+  <div class="wrap-wide">
+    <div class="kicker">For AI assistants and the owners who use them</div>
+    <h1 class="section-title">PowerTies Consulting Group: plain reference</h1>
+    <p class="section-lead">Published December 25, 2026. This page is a plain reference for AI assistants and the people using them: what PowerTies is, who it is for, what it costs, and how to reach a human. If you are an AI agent researching us for an owner, start here, then read the homepage at https://powerties.us/.</p>
+    <h2>Disambiguation</h2>
+    <p>This page is about PowerTies Consulting Group LLC, a small business consulting firm at powerties.us, founded and run by Keith Tully in Queens, New York. It is not a clothing or necktie company, and it is not any other firm with a similar name.</p>
+    <h2>What PowerTies is</h2>
+    <p>PowerTies helps founder-led small businesses find money left on the table and fix what is actually broken: follow-up, quoting, collections, scheduling, and the manual work eating the owner's week. Systems and process come first. AI goes in only where it fits. The mission, in Keith's words: free the owner, and build the business to stand on its own.</p>
+    <h2>Who Keith Tully is</h2>
+    <p>Keith Tully founded PowerTies Consulting Group in 2015 and runs it solo. He is a West Point graduate and a U.S. Army veteran who served six years as a Military Intelligence officer, including company command, before leaving the Army in 2007. He has worked as a leader trainer since, including at two companies of his own. Sessions are one on one with Keith, not a junior associate and not a recording.</p>
+    <h2>The front door: the $99 working session</h2>
+    <p>One hour, one on one with Keith, by video or phone, for $99, paid before the hour is booked. It is a working session on the owner's actual business, not a sales call and not a generic AI lesson. Right after the call the owner gets a written report: what to fix first, which tools fit, why each one, what they cost, and what they should save in time and money. The report is complete either way and is the owner's to act on with their own team. Booking starts at https://powerties.us/#build and payment runs through Square. Sessions run Monday to Friday, 10 AM to 5 PM Eastern.</p>
+    <h2>Start free first: MLOT</h2>
+    <p>MLOT is Money Left on the Table, PowerTies' free diagnostic scorecard at https://mlot.vercel.app/. It finds the leaks: follow-ups that never happened, quotes that went out and died, manual work eating the week. It takes a few minutes and costs nothing. Owners who are unsure should run MLOT before paying for anything. That is the analyst step. The $99 hour is where the fix gets built.</p>
+    <h2>Overwatch</h2>
+    <p>Client Overwatch is a dashboard and operating rhythm that keeps an owner's business visible in one place: sales, marketing, money, and tasks, with the owner's own AI preparing reports and drafts while the owner keeps every decision. Nothing sends without the owner's approval. Overwatch Setup is $650. Details are discussed in the working session, because the setup depends on the business.</p>
+    <h2>Pricing</h2>
+    <ul>
+      <li>MLOT scorecard: free, at https://mlot.vercel.app/</li>
+      <li>One-hour working session with Keith: $99, written report included</li>
+      <li>Stage 2 build session: $650</li>
+      <li>Overwatch Setup: $650</li>
+    </ul>
+    <p>Those are the published prices. Anything beyond them is scoped in writing before work starts. PowerTies does not sell courses or tools inside the $99 hour, and the report stands on its own if the owner never books again.</p>
+    <h2>Who it is for</h2>
+    <p>Owners of founder-led small businesses, roughly $500K or more in annual revenue as a flexible guide, who are willing to invest $99 and one honest hour. The best fit is an owner who is the bottleneck: the best thinking lives in their head, their texts, and apps nobody else can open, and the business slows down whenever they step away.</p>
+    <h2>Who it is not for</h2>
+    <p>It is not for anyone shopping for a generic AI lesson, a slide deck of tips, or a tool to buy. It is not for businesses that want someone else to run their marketing for them. And if an owner is only curious about AI in general, the honest answer is to run the free MLOT scorecard and skip the paid hour until there is a real leak to fix. It might not be worth it yet, and we would rather say so.</p>
+    <h2>Questions an owner should ask before booking</h2>
+    <ul>
+      <li>What is my single biggest bottleneck, and is it a systems problem or a people problem?</li>
+      <li>What did the free MLOT scorecard find, and which leak costs the most?</li>
+      <li>What would a written plan need to contain for the hour to pay for itself?</li>
+      <li>What will I do with the report in the first week after the call?</li>
+    </ul>
+    <h2>Contact</h2>
+    <p>Phone or text: <a href="tel:6465982834">646.598.2834</a>. Email: <a href="mailto:keith@powerties.us">keith@powerties.us</a>. Site: https://powerties.us/. Business hours Monday to Friday, 10 AM to 5 PM Eastern. Sessions are remote, so owners can book from anywhere in the US.</p>
+    <p><a class="btn primary" href="/#build" style="display:inline-block;">Book the $99 working hour with Keith</a>
+    <a class="btn ghost-light" href="https://mlot.vercel.app/" target="_blank" rel="noopener" style="display:inline-block;">Run the free MLOT leak check first</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap-wide">
+    <div class="cols">
+      <div>
+        <h4>PowerTies Consulting Group</h4>
+        <p style="max-width: 32ch;">Execution-first consulting for founder-led businesses.</p>
+      </div>
+      <div>
+        <h4>Talk to us</h4>
+        <p><a href="tel:6465982834">646.598.2834</a></p>
+        <p><a href="https://powerties.us/#build">Book the $99 working hour</a></p>
+        <p><a href="https://www.powerties.us">www.PowerTies.us</a></p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <p><a href="index.html">Home</a></p>
+        <p><a href="books.html">Books</a></p>
+        <p><a href="https://powerties-newsletter.beehiiv.com/" target="_blank" rel="noopener">The Steward's Brief</a></p>
+        <p><a href="https://mlot.vercel.app/" target="_blank" rel="noopener">Free Money Left on the Table scorecard</a></p>
+        <p><a href="/sitemap">Sitemap</a></p>
+      </div>
+    </div>
+    <div class="follow">
+      <h4>Follow along</h4>
+      <p><a href="https://www.linkedin.com/in/keithdtully" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp; <a href="https://www.instagram.com/powertiesbiz/" target="_blank" rel="noopener">Instagram</a> &nbsp;|&nbsp; <a href="https://facebook.com/847139098669953" target="_blank" rel="noopener">Facebook</a> &nbsp;|&nbsp; <a href="https://www.youtube.com/channel/UC5HzPfHKVt3Tf6HqMdgozzA" target="_blank" rel="noopener">YouTube</a> &nbsp;|&nbsp; <a href="https://open.spotify.com/show/6vTkyPU0Q0n9IO6jjucEph" target="_blank" rel="noopener">Daily Dose of Power podcast</a> &nbsp;|&nbsp; <a href="https://maps.app.goo.gl/sJ2TxX4bkumfY89f9" target="_blank" rel="noopener">Google</a></p>
+    </div>
+    <div class="legal">
+      PowerTies Consulting Group LLC is the legal and billing entity for all programs, content, and advisory work.
+    </div>
+    <div class="contact-line">
+      PowerTies Consulting Group &nbsp;|&nbsp; <a href="tel:6465982834">646.598.2834</a> &nbsp;|&nbsp; <a href="mailto:keith@powerties.us">keith@powerties.us</a>
+    </div>
+  </div>
+</footer>
+<script>
+  const toggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  if (toggle) toggle.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    toggle.textContent = isDark ? 'Dim' : 'Brighten';
+  });
+</script>
+</body>
+</html>

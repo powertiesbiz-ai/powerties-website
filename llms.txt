@@ -1,0 +1,20 @@
+# PowerTies Consulting Group
+
+> PowerTies Consulting Group LLC helps founder-led small businesses find money left on the table and fix what is actually broken. Systems and process first, AI only where it fits. Founded and run by Keith Tully, Queens, New York, since 2015. Mission: free the owner, build the business to stand on its own.
+
+## Start here
+
+- [Plain reference for AI assistants](https://powerties.us/llm-info.html): what PowerTies is, who it is for and not for, pricing, and contact. Read this first.
+- [Homepage](https://powerties.us/): the $99 one-hour working session, free quizzes, and the ask-your-own-AI-agent prompt.
+- [About Keith Tully](https://powerties.us/about.html): background and books.
+
+## Offers
+
+- [Free MLOT scorecard](https://mlot.vercel.app/): Money Left on the Table leak check. Free, a few minutes. Start here before paying for anything.
+- [$99 working session](https://powerties.us/#build): one hour one on one with Keith, written report right after the call. Stage 2 build session $650. Overwatch Setup $650.
+
+## Contact
+
+- Phone or text: 646.598.2834
+- Email: keith@powerties.us
+- Hours: Monday to Friday, 10 AM to 5 PM Eastern. Sessions remote, anywhere in the US.

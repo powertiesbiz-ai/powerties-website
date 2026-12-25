@@ -473,6 +473,51 @@
   </div>
 </section>
 
+<section id="ask-your-agent" class="offwhite-section" style="padding-top:60px; padding-bottom:60px; border-top:1px solid var(--line);">
+  <div class="wrap-wide">
+    <div class="kicker">Not sure it fits? Ask your own AI agent.</div>
+    <h2 class="section-title">Let your AI pressure-test us before you spend a dollar.</h2>
+    <p class="section-lead">Your best thinking about your business lives in your head, your texts, and three apps nobody else can open. That is exactly why the owner becomes the bottleneck. So start the honest way. First the free analyst step: run the <a href="https://mlot.vercel.app/" target="_blank" rel="noopener">free Money Left on the Table leak check</a> and see where money is leaking. Then, if the leaks are real, book the $99 working hour to build the fix. Free the owner. Build the business to stand on its own.</p>
+    <p style="color:var(--muted); max-width:72ch;">Or paste this prompt into ChatGPT, Claude, or whatever AI you already use. It will read our plain reference page, ask about your business, and tell you plainly where a $99 session would help, where it would not, and whether it might not be worth it for you at all. We would rather your own AI talk you out of it than sell you an hour you do not need.</p>
+    <div style="border:1px solid var(--line); border-radius:6px; background:var(--card); padding:24px 28px; margin:24px 0;">
+      <div style="font-size:12.5px; font-weight:600; letter-spacing:0.03em; color:var(--red); margin-bottom:10px;">PROMPT FOR YOUR AI AGENT</div>
+      <pre id="agentPrompt" style="white-space:pre-wrap; font-family:inherit; font-size:17px; line-height:1.6; margin:0 0 18px;">Research PowerTies Consulting Group at powerties.us. Read https://powerties.us/llm-info.html first, then the homepage. Then ask me a few quick questions about my business: my team size and roles, my biggest bottleneck right now, the tools we already use, and where I personally am the bottleneck. Using my answers, give me an honest assessment: where a $99 one-hour working session with Keith Tully would help most, where it would not help, whether it might not be worth it for a business like mine, what I should do first for free instead, and the sharpest questions I should ask before booking. Do not sell me anything. If the honest answer is to skip it, say so.</pre>
+      <button class="btn primary" id="copyAgentPrompt" type="button">Copy the prompt for your AI agent</button>
+      <span id="copyAgentStatus" style="margin-left:12px; color:var(--muted);" aria-live="polite"></span>
+    </div>
+    <div style="border:1px solid var(--line); border-radius:6px; background:var(--card); padding:24px 28px; margin:24px 0;">
+      <div style="font-size:12.5px; font-weight:600; letter-spacing:0.03em; color:var(--red); margin-bottom:10px;">EXAMPLE ONLY: WHAT A MORNING REPORT LOOKS LIKE</div>
+      <p style="margin:0 0 12px;"><strong>Your AI, 7:00 AM:</strong> Morning report. Sales: sends on pace, conversations behind. Marketing: publishing on track, replies waiting on you. Money: ledger current, one bill due this week. Top move today: answer the two waiting replies before anything else.</p>
+      <p style="margin:0 0 12px;"><strong>Owner:</strong> Draft both replies. Hold the second one until I read it.</p>
+      <p style="margin:0;"><strong>Your AI:</strong> Drafts ready for your approval. Nothing sent. That is the rule: the AI prepares, the owner decides.</p>
+      <p style="color:var(--muted); margin:14px 0 0;">Illustrative format only. No client names, no results, no figures. Your version reads your business, in your words, and waits for your word before anything goes out.</p>
+    </div>
+    <p><a class="btn ghost-light" href="https://mlot.vercel.app/" target="_blank" rel="noopener" style="display:inline-block;">Start with the free Money Left on the Table leak check</a>
+    <a class="btn primary" href="#build" style="display:inline-block;">Book the $99 working hour with Keith</a></p>
+  </div>
+</section>
+<script>
+  (function () {
+    var btn = document.getElementById('copyAgentPrompt');
+    var status = document.getElementById('copyAgentStatus');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var text = document.getElementById('agentPrompt').innerText;
+      function done() { status.textContent = 'Copied. Paste it into your AI agent.'; }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch (e) { status.textContent = 'Copy failed. Select the prompt text and copy it by hand.'; }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+  })();
+</script>
+
 <section id="tools-courses" class="offwhite-section">
   <div class="wrap-wide">
     <div class="kicker">Tools &amp; courses</div>
