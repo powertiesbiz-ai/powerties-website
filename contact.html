@@ -362,5 +362,5 @@
     });
   }
 </script>
-</body>
+<script>(function(){try{var src=new URLSearchParams(location.search).get("src");if(!src)return;sessionStorage.setItem("pt_src",src);document.querySelectorAll("iframe[data-tally-src]").forEach(function(f){var u=f.getAttribute("data-tally-src");if(u&&u.indexOf("src=")===-1){f.setAttribute("data-tally-src",u+(u.indexOf("?")===-1?"?":"&")+"src="+encodeURIComponent(src));}});document.querySelectorAll('a[href*="square.site"],a[href*="square.link"]').forEach(function(a){if(a.href.indexOf("src=")===-1){a.href+=(a.href.indexOf("?")===-1?"?":"&")+"src="+encodeURIComponent(src);}});}catch(e){}})();</script></body>
 </html>
