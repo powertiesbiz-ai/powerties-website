@@ -1,1 +1,3 @@
-# No redirects defined.
+# Apps page lives on the hub (powerties-apps.vercel.app); /apps sends there.
+/apps https://powerties-apps.vercel.app/ 302
+/apps/ https://powerties-apps.vercel.app/ 302
